@@ -134,17 +134,25 @@ Then bring up postmarketOS first, followed by Cheip OS integration.
 - Label all hardware assumptions as confirmed, probable, or unknown.
 - A successful kernel compile is not a successful boot; a boot is not a usable phone; a framebuffer is not a complete graphics stack.
 
+## Detailed research documents
+
+- [Hardware inventory](HARDWARE_INVENTORY.md): J106F peripherals, memory reservations, display, GPU and confidence levels.
+- [Upstream gap analysis](UPSTREAM_GAP_ANALYSIS.md): actual upstream driver matches, architecture decision and missing SCX35L support.
+- [Porting roadmap](PORTING_ROADMAP.md): gated bring-up plan from bootloader discovery to Cheip OS.
+
 ## Current status
 
 - [x] Locate and inspect the J3 Linux 5.8-rc1 experiment.
-- [x] Compare the J3 device identifiers and memory map with J106F Samsung DTS.
-- [x] Inspect J106F board file and defconfig.
-- [x] Inspect current upstream Spreadtrum Kconfig locations.
+- [x] Compare J3 and J106F identifiers, RAM map and major device-tree differences.
+- [x] Inventory J106F peripherals from both Samsung DTS revisions and related includes.
+- [x] Inspect J106F board init, defconfig, clocks and SC2723 regulator descriptions.
+- [x] Inspect current upstream Spreadtrum clock, pinctrl, UART, SDHCI and DRM driver match tables.
+- [x] Confirm Mali-400 from the J106F DTS and identify upstream Lima as the candidate DRM GPU driver.
 - [ ] Identify actual J106F board revision.
 - [ ] Obtain stock boot image / partition map.
-- [ ] Build a confirmed SC9830I hardware inventory.
 - [ ] Establish UART/bootloader path.
-- [ ] Start upstream kernel configuration and first boot attempt.
-- [ ] Establish DRM/KMS and Mesa feasibility.
+- [ ] Verify SCX35L timer, SMP, clock and reset behavior.
+- [ ] Identify the exact DISPC/DSI IP and panel controller.
+- [ ] Start upstream ARM32 kernel configuration and first boot attempt.
 
-This document is a research baseline only. No kernel driver has been written, no kernel has been built, and no J106F mainline boot has been demonstrated.
+This is still a research baseline. No SCX35L driver has been written, no kernel has been built, and no J106F mainline boot has been demonstrated.
